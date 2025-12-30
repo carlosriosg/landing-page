@@ -1,57 +1,352 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KoreDesk - Soluciones Inteligentes</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #0f0f0f; /* Fondo oscuro */
-            color: #ffffff;
-            font-family: system-ui, -apple-system, sans-serif;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KoreDesk - CRM Conversacional para WhatsApp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6b27f1",
+                        "primary-dark": "#5a1ed4",
+                        "background-light": "#ffffff",
+                        "background-subtle": "#f9f9fb",
+                        "background-dark": "#161022",
+                        "text-main": "#131118",
+                        "text-subtle": "#6e608a",
+                        "border-light": "#f1f0f5",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
         }
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, #ff4b1f, #ff9068); /* Naranja tipo Typebot */
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+    </script>
+<style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
         }
-        p {
-            font-size: 1.2rem;
-            color: #888;
-            margin-bottom: 30px;
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(107, 39, 241, 0.15);
+            border-color: #6b27f1;
         }
-        .btn {
-            background-color: #ff6b2b;
-            color: white;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            transition: transform 0.2s;
-            box-shadow: 0 4px 15px rgba(255, 107, 43, 0.3);
-        }
-        .btn:hover {
-            transform: scale(1.05);
-            background-color: #ff854c;
+        .bento-card {
+            transition: all 0.3s ease;
         }
     </style>
 </head>
-<body>
-
-    <h1>KoreDesk</h1>
-    <p>Estamos construyendo algo increíble para automatizar tu negocio.</p>
-    
-    <a href="https://bot.koredesk.com" class="btn">Hablar con nuestro Asistente</a>
-
-</body>
-</html>
+<body class="bg-background-light dark:bg-background-dark text-text-main font-display antialiased overflow-x-hidden">
+<!-- Navbar -->
+<nav class="sticky top-0 z-50 w-full border-b border-border-light glass-effect">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<!-- Logo -->
+<div class="flex items-center gap-2 cursor-pointer">
+<div class="bg-primary/10 p-1.5 rounded-lg text-primary">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-text-main">KoreDesk</span>
+</div>
+<!-- Desktop Menu -->
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-text-subtle hover:text-primary transition-colors" href="#">Características</a>
+<a class="text-sm font-medium text-text-subtle hover:text-primary transition-colors" href="#">Precios</a>
+<a class="text-sm font-medium text-text-subtle hover:text-primary transition-colors" href="#">Recursos</a>
+<a class="text-sm font-medium text-text-subtle hover:text-primary transition-colors" href="#">Empresas</a>
+</div>
+<!-- CTAs -->
+<div class="flex items-center gap-3">
+<button class="hidden sm:flex text-sm font-semibold text-text-main hover:text-primary px-3 py-2 transition-colors">
+                        Iniciar Sesión
+                    </button>
+<button class="bg-primary hover:bg-primary-dark text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors shadow-lg shadow-primary/20">
+                        Empezar Gratis
+                    </button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative pt-20 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+<!-- Background Gradient decorations -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-primary/5 rounded-full blur-3xl -z-10"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background-subtle border border-border-light mb-8 animate-fade-in">
+<span class="flex h-2 w-2 rounded-full bg-green-500"></span>
+<span class="text-xs font-medium text-text-subtle uppercase tracking-wider">Nuevo: Integración con GPT-4</span>
+</div>
+<h1 class="max-w-4xl text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-text-main mb-6 leading-tight">
+                El CRM que convierte <br class="hidden md:block"/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">chats en clientes</span>
+</h1>
+<p class="max-w-2xl text-lg md:text-xl text-text-subtle mb-10 leading-relaxed">
+                Automatiza tus ventas por WhatsApp con IA. Similar a tu CRM favorito, pero construido nativamente para la mensajería instantánea del futuro.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-16">
+<button class="bg-primary hover:bg-primary-dark text-white text-base font-semibold px-8 py-3.5 rounded-xl transition-all shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+                    Prueba Gratis
+                </button>
+<button class="bg-white hover:bg-gray-50 text-text-main border border-gray-200 text-base font-semibold px-8 py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+                    Ver Demo
+                </button>
+</div>
+<!-- Dashboard Mockup Image -->
+<div class="relative w-full max-w-6xl mx-auto rounded-xl border border-border-light shadow-2xl bg-white overflow-hidden group">
+<div class="absolute top-0 w-full h-10 bg-gray-50 border-b border-gray-100 flex items-center px-4 gap-2">
+<div class="w-3 h-3 rounded-full bg-red-400"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+<div class="w-3 h-3 rounded-full bg-green-400"></div>
+</div>
+<div class="w-full h-[300px] md:h-[600px] bg-cover bg-top" data-alt="Modern SaaS dashboard showing kanban board and chat interface" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBG0u2-Sv86nEI7gMGxQ83xAGLi8C-eRqvdrT2qoch_NXOz9oxkOw1yxP9v35z8KUS2apv1jzhAzmqR1QBmIjWokIQlZ2cexcVP7VODi9Ezs4BEPekMLiyUUMSpzYJnN67yp-_-laD7xgKGPkdw2P4AAsJCYCJL6Oo0b1JoQv9ww7xqoNplYmmFaovBGRRSWrA2Qud94vUtg2jKPWAsLbITPbPH-dIYfNj-pwaSe834TzV1-uHanNDiHaSwqh1AeaJ26zMN8WqB9Buq');"></div>
+<!-- Floating Elements simulating UI -->
+<div class="absolute top-[20%] right-[5%] w-64 bg-white p-4 rounded-xl shadow-lg border border-gray-100 hidden md:block animate-bounce-slow">
+<div class="flex items-center gap-3 mb-3">
+<div class="bg-green-100 p-2 rounded-full text-green-600">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div>
+<p class="text-xs font-bold text-gray-800">IA Activa</p>
+<p class="text-[10px] text-gray-500">Respondiendo a Juan Pérez</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="h-2 w-3/4 bg-gray-100 rounded"></div>
+<div class="h-2 w-1/2 bg-gray-100 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="py-10 border-y border-border-light bg-background-subtle">
+<div class="max-w-7xl mx-auto px-4 text-center">
+<p class="text-sm font-semibold text-text-subtle mb-6 uppercase tracking-widest">Confían en nosotros equipos de ventas modernos</p>
+<div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<!-- Logos placeholders using text for simplicity in this prompt context, but styled as logos -->
+<div class="flex items-center gap-2 font-bold text-xl text-gray-400"><span class="material-symbols-outlined">diamond</span> Acme Corp</div>
+<div class="flex items-center gap-2 font-bold text-xl text-gray-400"><span class="material-symbols-outlined">landscape</span> GlobalTech</div>
+<div class="flex items-center gap-2 font-bold text-xl text-gray-400"><span class="material-symbols-outlined">rocket_launch</span> StartUpInc</div>
+<div class="flex items-center gap-2 font-bold text-xl text-gray-400"><span class="material-symbols-outlined">hub</span> Connect</div>
+<div class="flex items-center gap-2 font-bold text-xl text-gray-400"><span class="material-symbols-outlined">layers</span> Layers</div>
+</div>
+</div>
+</section>
+<!-- Features Grid (Bento Style) -->
+<section class="py-24 bg-background-light">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="mb-16 max-w-2xl">
+<h2 class="text-3xl md:text-4xl font-bold text-text-main mb-4 tracking-tight">Todo lo que necesitas para vender más</h2>
+<p class="text-lg text-text-subtle">Una suite completa de herramientas diseñadas para potenciar tu equipo de ventas en WhatsApp sin fricción.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(300px,auto)]">
+<!-- Feature 1: Large Card -->
+<div class="col-span-1 md:col-span-2 bg-background-subtle border border-border-light rounded-2xl p-8 bento-card relative overflow-hidden group">
+<div class="relative z-10 max-w-md">
+<div class="bg-white w-12 h-12 rounded-lg flex items-center justify-center mb-6 shadow-sm text-primary border border-gray-100">
+<span class="material-symbols-outlined text-3xl">smart_toy</span>
+</div>
+<h3 class="text-2xl font-bold text-text-main mb-3">Respuestas Automáticas con IA</h3>
+<p class="text-text-subtle mb-6">Nuestra IA entiende el contexto, califica leads y agenda reuniones automáticamente mientras tu equipo duerme.</p>
+</div>
+<div class="absolute right-0 bottom-0 w-1/2 h-3/4 bg-white rounded-tl-2xl border-t border-l border-gray-100 shadow-lg p-4 translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform">
+<!-- Chat simulation -->
+<div class="flex flex-col gap-3">
+<div class="self-start bg-gray-100 rounded-lg rounded-tl-none p-3 max-w-[80%] text-xs text-gray-600">Hola, me interesa el plan Enterprise.</div>
+<div class="self-end bg-primary/10 text-primary-dark rounded-lg rounded-tr-none p-3 max-w-[80%] text-xs font-medium">¡Hola! Claro que sí. ¿Te gustaría agendar una demo rápida?</div>
+<div class="self-start bg-gray-100 rounded-lg rounded-tl-none p-3 max-w-[80%] text-xs text-gray-600">Sí, por favor.</div>
+</div>
+</div>
+</div>
+<!-- Feature 2: Small Card -->
+<div class="col-span-1 bg-white border border-border-light rounded-2xl p-8 bento-card flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-bl-full -mr-10 -mt-10 z-0"></div>
+<div class="relative z-10">
+<div class="bg-background-subtle w-12 h-12 rounded-lg flex items-center justify-center mb-6 shadow-sm text-primary">
+<span class="material-symbols-outlined text-3xl">view_kanban</span>
+</div>
+<h3 class="text-xl font-bold text-text-main mb-2">Kanban Visual</h3>
+<p class="text-sm text-text-subtle">Mueve tus leads a través de etapas de venta con un simple drag &amp; drop.</p>
+</div>
+<div class="mt-8 flex gap-2">
+<div class="w-1/3 h-16 bg-gray-50 rounded border border-gray-100"></div>
+<div class="w-1/3 h-16 bg-gray-50 rounded border border-gray-100"></div>
+<div class="w-1/3 h-16 bg-purple-50 border border-purple-100 rounded"></div>
+</div>
+</div>
+<!-- Feature 3: Small Card -->
+<div class="col-span-1 bg-white border border-border-light rounded-2xl p-8 bento-card relative overflow-hidden">
+<div class="bg-background-subtle w-12 h-12 rounded-lg flex items-center justify-center mb-6 shadow-sm text-primary">
+<span class="material-symbols-outlined text-3xl">sync_alt</span>
+</div>
+<h3 class="text-xl font-bold text-text-main mb-2">Sync Bidireccional</h3>
+<p class="text-sm text-text-subtle mb-4">Todo lo que pasa en WhatsApp se refleja en tu base de datos al instante.</p>
+<div class="w-full bg-background-subtle rounded-lg p-3 flex items-center justify-between border border-gray-100">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-500">check_circle</span>
+<span class="text-xs font-semibold">Sincronizado</span>
+</div>
+<span class="text-[10px] text-gray-400">Hace 2s</span>
+</div>
+</div>
+<!-- Feature 4: Large Card -->
+<div class="col-span-1 md:col-span-2 bg-gradient-to-br from-[#161022] to-[#2d2145] text-white rounded-2xl p-8 bento-card relative overflow-hidden">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="bg-white/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6 backdrop-blur-sm">
+<span class="material-symbols-outlined text-3xl">analytics</span>
+</div>
+<h3 class="text-2xl font-bold mb-3">Analíticas en Tiempo Real</h3>
+<p class="text-gray-300 max-w-md">Mide el rendimiento de tu equipo, tiempos de respuesta y tasas de conversión con dashboards detallados.</p>
+</div>
+<div class="mt-8 flex items-end gap-2 h-24">
+<div class="w-8 bg-primary/30 h-[40%] rounded-t-sm"></div>
+<div class="w-8 bg-primary/50 h-[60%] rounded-t-sm"></div>
+<div class="w-8 bg-primary/70 h-[30%] rounded-t-sm"></div>
+<div class="w-8 bg-primary h-[80%] rounded-t-sm relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-primary text-xs font-bold px-2 py-1 rounded">+120%</div>
+</div>
+<div class="w-8 bg-primary/40 h-[50%] rounded-t-sm"></div>
+</div>
+</div>
+<!-- Decorative circle -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full blur-[80px] opacity-20 pointer-events-none"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Integration Section -->
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="flex-1">
+<h2 class="text-3xl font-bold text-text-main mb-6 tracking-tight">Se integra con tus herramientas favoritas</h2>
+<p class="text-lg text-text-subtle mb-8">No cambies tu forma de trabajar. KoreDesk se conecta con tu stack actual para potenciarlo.</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-500">check</span>
+<span class="text-text-main font-medium">Conexión nativa con HubSpot y Salesforce</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-500">check</span>
+<span class="text-text-main font-medium">Webhooks para automatizaciones personalizadas</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-green-500">check</span>
+<span class="text-text-main font-medium">API abierta para desarrolladores</span>
+</li>
+</ul>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-4">
+<div class="bg-background-subtle p-6 rounded-xl border border-border-light flex items-center justify-center aspect-square hover:bg-white hover:shadow-md transition-all">
+<img alt="Hubspot Logo Integration" class="opacity-50 hover:opacity-100 transition-opacity w-16 h-16" data-alt="Hubspot logo icon grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQNrUobDHLj7o6vHJPS-voiXRkHCFxLtxj19zuCZU6naZZ4tVo9uOgVYD_osIoPYlsFblB-bBviX_xQkkeHeY7QLUlG-UQhRlMByT7dBYK_3jMqm6jqgl3ehEac-9pGOCGNlZ3Kop6k9Bd2VCzbKkBaLp8EHpqpmI_5Dn19QcZY7zaPOhXqhNDSgXWIjDsQCbEigMvWF1rB0ADY7WuEP30-uDIfeFvVtlyJi1CeH0SCvQ_e-UN5AjagggrWQTda5ZKJPKZlg5YTZEg"/>
+</div>
+<div class="bg-background-subtle p-6 rounded-xl border border-border-light flex items-center justify-center aspect-square hover:bg-white hover:shadow-md transition-all mt-8">
+<img alt="Salesforce Logo Integration" class="opacity-50 hover:opacity-100 transition-opacity w-16 h-16" data-alt="Salesforce logo icon grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS_MVVTcEX00PWk0CRxZsQvqdRtz2w0S7VUv8AXWF7dR9X0mduHlaWjU0UqmTfYsG5XmxPBsuyAW1wg3uYDEBev90VIAPaII1To-Q_vupkYRx-z4LdiExGeGVUzjVjkd9dXaaHe4LyAR7WChc5vKaoaelubFLMHEfSOTLbxWHZ0vkP__qrNNyaHcq3bniQMbZPmnUvEpt6cjNw5nr6C-_Xe2fdpTsGeuGB8bWxFrKQ62mEXoxHqaKE_CaYAYwfiJJxBqqQ4Tf1uEaP"/>
+</div>
+<div class="bg-background-subtle p-6 rounded-xl border border-border-light flex items-center justify-center aspect-square hover:bg-white hover:shadow-md transition-all -mt-8">
+<img alt="Zapier Logo Integration" class="opacity-50 hover:opacity-100 transition-opacity w-16 h-16" data-alt="Zapier logo icon grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgkA0jzRgHjeZSOdibrdTs85U7FCBfFNPxUjtQFYPDT337LsfXpWedtxaKFNlBtQJxEjW8eHmDHTLQIaQVc7ZA-5ZDbdfh1ZQbKAw26hGcoA4YJ4yR2MTiAD7OtX1RYXvIO5GsbiGePYjL9apQCD5hCk43kinlpFcKO2QuSGWnGStq7oBLWNYV7GPUGZt0gqfLZigPlu7kvAJ39WNIv8PYvFXJWI7cmDKWx4zNW7yJEHyJ_bvAtonjlrS3z4P58l4WuDPsJ0e7l7Pp"/>
+</div>
+<div class="bg-background-subtle p-6 rounded-xl border border-border-light flex items-center justify-center aspect-square hover:bg-white hover:shadow-md transition-all">
+<img alt="Slack Logo Integration" class="opacity-50 hover:opacity-100 transition-opacity w-16 h-16" data-alt="Slack logo icon grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX75D_m275Eh-hLMMaqHO_LvsmoZLIppvCFbny6nvo2gd0qTfaVXgZ-bdrYB-BlR-MZ5UL6Yq0Y1Awo3Gn4rEcXduiXyiAfuNoCBYiFNaJo3bmtZc_6IIFgiTNS4prnYTXfqUVn1vMGZdTC-XCHjbqXcTpb3tjP5fj6Vkcbs91qwBNb3v2-gnuo2bcC8DjokRpvY8klQx1Gk71JOTM6KNybZMcR5wKvHomAthozItTYFVWUSH5w7n1Jc8q5aoJ2GmXpmJJ8Qrwwi1W"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonial -->
+<section class="py-20 bg-background-subtle border-y border-border-light">
+<div class="max-w-4xl mx-auto px-4 text-center">
+<span class="material-symbols-outlined text-5xl text-primary/20 mb-6">format_quote</span>
+<blockquote class="text-2xl md:text-3xl font-medium text-text-main leading-relaxed mb-8">
+                "KoreDesk transformó completamente cómo manejamos nuestros leads de WhatsApp. La IA responde más rápido que cualquier humano y hemos duplicado nuestras conversiones en 3 meses."
+            </blockquote>
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 bg-gray-300 rounded-full mb-3 bg-cover" data-alt="Portrait of a business woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBausZTLxvALo6JDbAzjfD402i5ZhuPVeSAO8sIahLb-27ksm63f4jv0hRiLxxLQZWe30v9_PF_dLhVfPlL0MiVUBgOwSON8fyVNAe2BlMr0qijt2vRZ2icULJsIrJcb2aAklLSLau7_MIuTqLs3iyOAn4Up1AB_Lt-q74bPA-YB7vv_b9lfAcgRgplWULvQfpPu6TqXeV8tX1etccmoVxewUCLW4PHiPf5rrzXpxCRfawg0p5EcxUSQZkgYczvuGm4HJxr1Cr11HDQ');"></div>
+<cite class="not-italic font-bold text-text-main">Sofia Rodriguez</cite>
+<span class="text-sm text-text-subtle">Directora de Ventas, TechFlow</span>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-dark -z-20"></div>
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 -z-10"></div>
+<div class="max-w-4xl mx-auto px-4 text-center text-white">
+<h2 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Comienza a automatizar hoy</h2>
+<p class="text-lg md:text-xl text-purple-100 mb-10 max-w-2xl mx-auto">Únete a cientos de empresas que ya están escalando sus ventas con KoreDesk. Sin tarjeta de crédito requerida.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary-dark text-base font-bold px-8 py-4 rounded-xl transition-all hover:bg-gray-100 shadow-xl flex items-center justify-center gap-2">
+                    Empezar Gratis Ahora
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="bg-transparent border border-white/30 text-white hover:bg-white/10 text-base font-bold px-8 py-4 rounded-xl transition-all flex items-center justify-center">
+                    Hablar con Ventas
+                </button>
+</div>
+<p class="mt-6 text-sm text-purple-200">14 días de prueba gratis • Cancela cuando quieras</p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-white pt-16 pb-8 border-t border-border-light">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+<div class="col-span-2 lg:col-span-2">
+<div class="flex items-center gap-2 mb-4">
+<div class="bg-primary/10 p-1.5 rounded-lg text-primary">
+<span class="material-symbols-outlined text-xl">chat_bubble</span>
+</div>
+<span class="text-lg font-bold text-text-main">KoreDesk</span>
+</div>
+<p class="text-text-subtle max-w-xs mb-6">La plataforma líder de CRM conversacional para equipos de alto rendimiento.</p>
+<div class="flex gap-4">
+<a class="text-gray-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a> <!-- Social Icon Placeholder -->
+<a class="text-gray-400 hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a> <!-- Social Icon Placeholder -->
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-text-main">Producto</h4>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Características</a>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Integraciones</a>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Precios</a>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Changelog</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-text-main">Empresa</h4>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Sobre Nosotros</a>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Carreras</a>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Blog</a>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Contacto</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-text-main">Legal</h4>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Privacidad</a>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Términos</a>
+<a class="text-sm text-text-subtle hover:text-primary transition-colors" href="#">Seguridad</a>
+</div>
+</div>
+<div class="border-t border-border-light pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-gray-400">© 2023 KoreDesk Inc. Todos los derechos reservados.</p>
+<div class="flex items-center gap-6">
+<span class="flex items-center gap-1 text-sm text-gray-400">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+                        Sistemas Operativos
+                    </span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
